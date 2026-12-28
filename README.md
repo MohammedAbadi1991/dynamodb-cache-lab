@@ -1,5 +1,7 @@
 # dynamodb-cache-lab
 
+Article: [DynamoDB's new cache can keep the wrong value after two writes at once, even when every write goes through it](https://builder.aws.com/content/3O6XnbREjnoU1OqNvla3zzNxQA7/dynamodbs-new-cache-can-keep-the-wrong-value-after-two-writes-at-once-even-when-every-write-goes-through-it)
+
 On 17 November 2026 Amazon DynamoDB got a cache that needs no cache code: an ElastiCache Serverless for Valkey
 cache and a client library that sends your existing DynamoDB calls through it.
 
