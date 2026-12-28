@@ -1,0 +1,68 @@
+{
+ "action": "matrix",
+ "at": "2026-12-28T12:08:31.668Z",
+ "PutItem, plain client": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 0,
+  "projectionFresh": 0,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "PutItem through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "UpdateItem through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "UpdateItem ALL_NEW through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "DeleteItem through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "BatchWriteItem through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "TransactWriteItems Put through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ },
+ "TransactWriteItems Update through the cache": {
+  "rounds": 50,
+  "primed": 50,
+  "getFresh": 50,
+  "projectionFresh": 50,
+  "queryFresh": 0,
+  "writeErrors": {}
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "cells": [
+  {
+   "action": "race",
+   "at": "2026-12-28T12:18:09.360Z",
+   "kind": "two-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 0,
+   "errors": 0,
+   "wrong": 324,
+   "stillWrongAfter3s": 324
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:18:37.602Z",
+   "kind": "two-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 10,
+   "errors": 0,
+   "wrong": 65,
+   "stillWrongAfter3s": 65
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:18:55.034Z",
+   "kind": "two-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 50,
+   "errors": 0,
+   "wrong": 13,
+   "stillWrongAfter3s": 13
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:19:30.532Z",
+   "kind": "two-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 200,
+   "errors": 0,
+   "wrong": 5,
+   "stillWrongAfter3s": 5
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:19:41.298Z",
+   "kind": "two-updates-default",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 0,
+   "stillWrongAfter3s": 0
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:19:54.916Z",
+   "kind": "two-puts-then-strong-read",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 0,
+   "stillWrongAfter3s": 0
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:20:05.548Z",
+   "kind": "two-conditional-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 0,
+   "stillWrongAfter3s": 0
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:20:22.070Z",
+   "kind": "one-update",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 5000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 2,
+   "stillWrongAfter3s": 2
+  }
+ ]
+}

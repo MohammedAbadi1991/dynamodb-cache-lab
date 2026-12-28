@@ -1,0 +1,86 @@
+{
+ "cells": [
+  {
+   "from": "2026-12-28T12:35:00.000Z",
+   "to": "2026-12-28T12:37:00.000Z",
+   "reads": {
+    "action": "load",
+    "at": "2026-12-28T12:36:52.371Z",
+    "mode": "cached",
+    "bytes": 1000,
+    "keys": 100,
+    "concurrency": 40,
+    "seconds": 106.28,
+    "sent": 150000,
+    "ok": 150000,
+    "okPerSec": 1411.4,
+    "errors": {},
+    "ms": {
+     "n": 150000,
+     "p50": 26.04,
+     "p90": 37.75,
+     "p99": 42.35,
+     "min": 7.51,
+     "max": 91.83
+    },
+    "cpuShare": 0.95
+   },
+   "ecpu": {
+    "sum": 164684.385,
+    "max": 105377.136,
+    "points": 2
+   },
+   "bytesUsed": {
+    "sum": 333013.5,
+    "max": 179371,
+    "points": 2
+   },
+   "tableReadUnits": {
+    "sum": 50,
+    "max": 0.5,
+    "points": 2
+   }
+  },
+  {
+   "from": "2026-12-28T12:39:00.000Z",
+   "to": "2026-12-28T12:40:00.000Z",
+   "reads": {
+    "action": "load",
+    "at": "2026-12-28T12:39:50.847Z",
+    "mode": "cached",
+    "bytes": 10000,
+    "keys": 100,
+    "concurrency": 40,
+    "seconds": 44.79,
+    "sent": 40000,
+    "ok": 40000,
+    "okPerSec": 893.1,
+    "errors": {},
+    "ms": {
+     "n": 40000,
+     "p50": 42.14,
+     "p90": 53.13,
+     "p99": 63.27,
+     "min": 17.11,
+     "max": 108.79
+    },
+    "cpuShare": 0.9
+   },
+   "ecpu": {
+    "sum": 309479.407,
+    "max": 309479.407,
+    "points": 1
+   },
+   "bytesUsed": {
+    "sum": 1135335.3333333333,
+    "max": 1135335.3333333333,
+    "points": 1
+   },
+   "tableReadUnits": {
+    "sum": 150,
+    "max": 1.5,
+    "points": 1
+   }
+  }
+ ]
+}

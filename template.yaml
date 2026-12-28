@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  dynamodb-cache-lab - a VPC, a DynamoDB table and a Lambda function that measures DynamoDB caching with
+  ElastiCache Serverless for Valkey. The serverless cache itself is created by scripts/setup.mjs, because
+  CloudFormation does not yet support the DynamoDB integration on a serverless cache.
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{ Key: Name, Value: !Ref AWS::StackName }]
+
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.42.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.42.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+
+  RouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref Vpc }
+  AssocA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { RouteTableId: !Ref RouteTable, SubnetId: !Ref SubnetA }
+  AssocB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { RouteTableId: !Ref RouteTable, SubnetId: !Ref SubnetB }
+
+  # DynamoDB over a gateway endpoint, so the function reaches DynamoDB without a NAT gateway.
+  DynamoEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref Vpc
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.dynamodb
+      VpcEndpointType: Gateway
+      RouteTableIds: [!Ref RouteTable]
+
+  # One security group for both the function and the cache; the cache allows the function in on 6379.
+  Sg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Sub ${AWS::StackName} cache and function
+      VpcId: !Ref Vpc
+  SgSelf6379:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref Sg
+      IpProtocol: tcp
+      FromPort: 6379
+      ToPort: 6379
+      SourceSecurityGroupId: !Ref Sg
+
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      TableName: !Sub ${AWS::StackName}-items
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+
+  ProbeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      Policies:
+        - PolicyName: lab
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:BatchGetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:BatchWriteItem, dynamodb:Query, dynamodb:Scan]
+                Resource: !GetAtt Table.Arn
+              # IAM authentication to the serverless cache (the user group is the account default).
+              - Effect: Allow
+                Action: elasticache:Connect
+                Resource:
+                  - !Sub arn:${AWS::Partition}:elasticache:${AWS::Region}:${AWS::AccountId}:serverlesscache:${AWS::StackName}
+                  - !Sub arn:${AWS::Partition}:elasticache:${AWS::Region}:${AWS::AccountId}:user:default.iam-user
+
+  ProbeLogs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-probe
+      RetentionInDays: 7
+
+  Probe:
+    Type: AWS::Lambda::Function
+    DependsOn: ProbeLogs
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-probe
+      Runtime: nodejs22.x
+      Architectures: [arm64]
+      Handler: index.handler
+      Code: .out/probe
+      MemorySize: 1769   # one full vCPU
+      Timeout: 300
+      Role: !GetAtt ProbeRole.Arn
+      VpcConfig:
+        SubnetIds: [!Ref SubnetA, !Ref SubnetB]
+        SecurityGroupIds: [!Ref Sg]
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          # CACHE_ENDPOINT and CACHE_NAME are set by scripts/setup.mjs once the cache exists.
+          CACHE_NAME: !Ref AWS::StackName
+
+Outputs:
+  Table: { Value: !Ref Table }
+  FunctionName: { Value: !Ref Probe }
+  CacheName: { Value: !Ref AWS::StackName }
+  SubnetIds: { Value: !Join [',', [!Ref SubnetA, !Ref SubnetB]] }
+  SecurityGroupId: { Value: !Ref Sg }

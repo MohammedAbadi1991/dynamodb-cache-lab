@@ -1,0 +1,26 @@
+{
+  "name": "dynamodb-cache-lab",
+  "version": "1.0.0",
+  "description": "Measures DynamoDB caching with ElastiCache Serverless for Valkey: read latency, what each kind of write leaves in the cache, write races, a hot key, a cut connection and the cost break-even.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "esbuild src/probe/index.mjs --bundle --platform=node --target=node22 --format=esm --main-fields=module,main --outfile=.out/probe/index.mjs --out-extension:.js=.mjs --log-level=warning --banner:js=\"import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\""
+  },
+  "dependencies": {
+    "@aws-sdk/aws-elasticache-integration-client": "^1.0.0",
+    "@aws-sdk/client-cloudformation": "^3.940.0",
+    "@aws-sdk/client-cloudwatch": "^3.940.0",
+    "@aws-sdk/client-dynamodb": "^3.940.0",
+    "@aws-sdk/client-elasticache": "^3.940.0",
+    "@aws-sdk/client-lambda": "^3.940.0",
+    "@aws-sdk/client-sts": "^3.940.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

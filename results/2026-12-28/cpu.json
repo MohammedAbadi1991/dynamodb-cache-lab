@@ -1,0 +1,180 @@
+{
+ "cells": [
+  {
+   "action": "load",
+   "at": "2026-12-28T12:48:13.743Z",
+   "mode": "direct",
+   "bytes": 1000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.01,
+   "sent": 15712,
+   "ok": 15712,
+   "okPerSec": 1046.9,
+   "errors": {},
+   "ms": {
+    "n": 15712,
+    "p50": 29.19,
+    "p90": 60.35,
+    "p99": 115.92,
+    "min": 5.17,
+    "max": 282.22
+   },
+   "cpuShare": 0.96
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:48:29.603Z",
+   "mode": "cached",
+   "bytes": 1000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.01,
+   "sent": 20406,
+   "ok": 20406,
+   "okPerSec": 1359.6,
+   "errors": {},
+   "ms": {
+    "n": 20406,
+    "p50": 26.25,
+    "p90": 39.54,
+    "p99": 50.84,
+    "min": 8.87,
+    "max": 91.38
+   },
+   "cpuShare": 0.95
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:48:45.233Z",
+   "mode": "direct",
+   "bytes": 1000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.01,
+   "sent": 17979,
+   "ok": 17979,
+   "okPerSec": 1197.9,
+   "errors": {},
+   "ms": {
+    "n": 17979,
+    "p50": 28.87,
+    "p90": 51.25,
+    "p99": 71.59,
+    "min": 6.97,
+    "max": 346.3
+   },
+   "cpuShare": 0.96
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:49:00.779Z",
+   "mode": "cached",
+   "bytes": 1000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.02,
+   "sent": 21630,
+   "ok": 21630,
+   "okPerSec": 1440,
+   "errors": {},
+   "ms": {
+    "n": 21630,
+    "p50": 25.34,
+    "p90": 37.79,
+    "p99": 40.81,
+    "min": 11.22,
+    "max": 53.92
+   },
+   "cpuShare": 0.95
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:49:16.751Z",
+   "mode": "direct",
+   "bytes": 10000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.01,
+   "sent": 15771,
+   "ok": 15771,
+   "okPerSec": 1050.5,
+   "errors": {},
+   "ms": {
+    "n": 15771,
+    "p50": 32.92,
+    "p90": 57.38,
+    "p99": 80.83,
+    "min": 11.48,
+    "max": 223.5
+   },
+   "cpuShare": 0.96
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:49:32.566Z",
+   "mode": "cached",
+   "bytes": 10000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.02,
+   "sent": 13994,
+   "ok": 13994,
+   "okPerSec": 931.8,
+   "errors": {},
+   "ms": {
+    "n": 13994,
+    "p50": 40.61,
+    "p90": 51.24,
+    "p99": 55.29,
+    "min": 11.7,
+    "max": 103.24
+   },
+   "cpuShare": 0.9
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:49:48.214Z",
+   "mode": "direct",
+   "bytes": 10000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.01,
+   "sent": 15911,
+   "ok": 15911,
+   "okPerSec": 1059.9,
+   "errors": {},
+   "ms": {
+    "n": 15911,
+    "p50": 33.02,
+    "p90": 55.91,
+    "p99": 79.16,
+    "min": 11.55,
+    "max": 408.36
+   },
+   "cpuShare": 0.96
+  },
+  {
+   "action": "load",
+   "at": "2026-12-28T12:50:03.780Z",
+   "mode": "cached",
+   "bytes": 10000,
+   "keys": 100,
+   "concurrency": 40,
+   "seconds": 15.03,
+   "sent": 14036,
+   "ok": 14036,
+   "okPerSec": 934,
+   "errors": {},
+   "ms": {
+    "n": 14036,
+    "p50": 40.38,
+    "p90": 51.61,
+    "p99": 56.35,
+    "min": 11.44,
+    "max": 99.01
+   },
+   "cpuShare": 0.9
+  }
+ ]
+}

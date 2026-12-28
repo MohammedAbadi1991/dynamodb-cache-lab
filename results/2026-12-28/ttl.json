@@ -1,0 +1,61 @@
+{
+ "runs": [
+  {
+   "action": "ttl",
+   "at": "2026-12-28T12:09:04.712Z",
+   "item": {
+    "ttl": 30,
+    "staleSec": 30,
+    "polls": 119
+   },
+   "negative": {
+    "ttl": 15,
+    "staleSec": 15,
+    "polls": 60
+   },
+   "query": {
+    "ttl": 20,
+    "staleSec": 20.1,
+    "polls": 80
+   }
+  },
+  {
+   "action": "ttl",
+   "at": "2026-12-28T12:09:34.981Z",
+   "item": {
+    "ttl": 30,
+    "staleSec": 30,
+    "polls": 119
+   },
+   "negative": {
+    "ttl": 15,
+    "staleSec": 15,
+    "polls": 60
+   },
+   "query": {
+    "ttl": 20,
+    "staleSec": 20.1,
+    "polls": 80
+   }
+  },
+  {
+   "action": "ttl",
+   "at": "2026-12-28T12:10:05.268Z",
+   "item": {
+    "ttl": 30,
+    "staleSec": 30,
+    "polls": 119
+   },
+   "negative": {
+    "ttl": 15,
+    "staleSec": 15,
+    "polls": 60
+   },
+   "query": {
+    "ttl": 20,
+    "staleSec": 20.1,
+    "polls": 80
+   }
+  }
+ ]
+}

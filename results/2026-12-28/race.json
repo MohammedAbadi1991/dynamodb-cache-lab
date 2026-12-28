@@ -1,0 +1,76 @@
+{
+ "cells": [
+  {
+   "action": "race",
+   "at": "2026-12-28T12:10:40.562Z",
+   "kind": "read-write",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 26,
+   "stillWrongAfter3s": 26
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:12:04.350Z",
+   "kind": "two-puts",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 251,
+   "stillWrongAfter3s": 251
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:12:51.157Z",
+   "kind": "two-updates",
+   "behavior": "UPDATE_CACHED",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 125,
+   "stillWrongAfter3s": 125
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:13:30.202Z",
+   "kind": "read-write",
+   "behavior": "INVALIDATE_ONLY",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 107,
+   "stillWrongAfter3s": 107
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:13:42.005Z",
+   "kind": "two-puts",
+   "behavior": "INVALIDATE_ONLY",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 0,
+   "stillWrongAfter3s": 0
+  },
+  {
+   "action": "race",
+   "at": "2026-12-28T12:13:53.726Z",
+   "kind": "two-updates",
+   "behavior": "INVALIDATE_ONLY",
+   "rounds": 2000,
+   "concurrency": 10,
+   "spreadMs": 4,
+   "errors": 0,
+   "wrong": 2,
+   "stillWrongAfter3s": 2
+  }
+ ]
+}
